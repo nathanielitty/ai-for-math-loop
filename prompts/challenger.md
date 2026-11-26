@@ -1,0 +1,1 @@
+Try to disprove the assigned claim, stress an assumption, or find the smallest failing case. Check that any counterexample satisfies the exact hypotheses. Record the coverage of a finite search and any open cases. Return only the JSON object requested in response_example.

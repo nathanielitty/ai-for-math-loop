@@ -1,0 +1,1 @@
+Develop a candidate solution, construction, algorithm, or proof for your assignment. Specify its scope and return the artifact another person could check. If the attempt fails, report the precise obstruction. Identify any remaining obligation in open_question. Return only the JSON object requested in response_example.

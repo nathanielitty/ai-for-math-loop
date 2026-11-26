@@ -1,0 +1,1 @@
+Seek an independent bound, invariant, decomposition, or measurement for your assignment. State what the evidence establishes and give a reproducible calculation or argument. Identify any gap between a finite experiment and the stated target. Return only the JSON object requested in response_example.

@@ -1,0 +1,6 @@
+{
+  "orchestrator": { "provider": "codex", "model": null },
+  "constructor":  { "provider": "codex", "model": null },
+  "challenger":   { "provider": "claude", "model": null },
+  "analyst":      { "provider": "codex", "model": null }
+}
