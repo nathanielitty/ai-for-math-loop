@@ -1,0 +1,9 @@
+g++ -O3 -march=native -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic src/main.cpp -o atsp -lgmpxx -lgmp
+g++ -O3 -march=native -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic tests/windows.cpp -o windows -lgmpxx -lgmp
+g++ -O3 -march=native -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic tests/exhaustive.cpp -o exhaustive -lgmpxx -lgmp
+./windows
+PASS 165 graphs, 4214 complete prefix windows, 1480880 enumerated witness tours, 16995 four-copy totals, 471 with >4 possible first copies
+./exhaustive
+Passed 531441 inputs x 7 solvers, 350048 feasible, 2893728 pooled bits
+python3 tests/check.py ./atsp
+PASS {'hk': 324, 'i32': 1269, 'pool steps': 6280, 'unsampled hits': 6439, 'tensor': 324, 'bits128': 324, 'stoian': 324, 'memo': 324, 'enumerate': 233, 'pool3': 233, 'pool4': 233, 'graphs': 324, 'bruteforce': 241, 'gmp': 219, 'long': 183, 'seed replays': 12}

@@ -1,0 +1,187 @@
+{
+  "python": "3.14.10 (main, Dec  8 2026, 09:00:28) [GCC 16.2.1 20261122]",
+  "affinity": [
+    4
+  ],
+  "source_sha256": {
+    "blocks.py": "6d7c11d6eff8ae570344b175790946537ba65139bbd9c8fdfbcbc388fb831b91",
+    "cells.py": "ec258cd5a46f3caa5e460f0b0002d3e3de5202821d3bad5cfcb7f4d43dd5b3a1",
+    "d1.py": "1be8d3698ffd79e1a012295a481d90af87d7d930c7103e20922625fc0d61145d",
+    "deterministic.py": "f96d7523a4c9a156d3cd246c11af3798307e8a5daceddeecaed6919a6c0e5571",
+    "localnet.py": "1c8ab449cb7df656ee6f392e19abb5912bb1910b1328d2b7ea18b5fd7c002d43",
+    "queries.py": "6fc7ec04a79088fa90328a2ad196ca8791ff049fad688647e1b1b564930b3bce",
+    "ring.py": "cc600acb563013230d25f9dc59e81f7bbbdd8d58354084913d711841a9a048be",
+    "sparsify.py": "fd9f9fac1dae324b90a6da8a52c50b7eff7278b0c9e0d8cc819b6b0508ae9414"
+  },
+  "runs": [
+    {
+      "example": "flip3",
+      "exercise": false,
+      "sha256": "92309ce45a994c3b3d6205aed95861911ff0a37d15f9ae42d20c4ea386dc38b3",
+      "tour": [
+        0,
+        2,
+        1
+      ],
+      "price": "2",
+      "warmup_ns": 10168485,
+      "ns": [
+        9180540,
+        9121698,
+        9081102
+      ],
+      "median_ns": 9121698,
+      "stats": {
+        "recursive_calls": 0,
+        "subgraphs": 1,
+        "raw_q": 0,
+        "q": 3,
+        "already_sparse": 1,
+        "max_pool_size": 4,
+        "max_blocks": 2,
+        "queries": 58,
+        "max_copies": 4,
+        "branches": 44,
+        "max_wires": 374,
+        "max_degree": 20,
+        "max_size": 374,
+        "root_sums": 44,
+        "first_nodes": 2,
+        "skipped_branches": 14,
+        "second_nodes": 2,
+        "rebuilds": 2,
+        "peak_pools": 1,
+        "bit_steps": 2,
+        "policy": "finite"
+      }
+    },
+    {
+      "example": "flip3",
+      "exercise": true,
+      "sha256": "92309ce45a994c3b3d6205aed95861911ff0a37d15f9ae42d20c4ea386dc38b3",
+      "tour": [
+        0,
+        2,
+        1
+      ],
+      "price": "2",
+      "warmup_ns": 265962795,
+      "ns": [
+        261481841,
+        259421068,
+        277485457
+      ],
+      "median_ns": 261481841,
+      "stats": {
+        "recursive_calls": 0,
+        "subgraphs": 7,
+        "raw_q": 0,
+        "q": 3,
+        "candidates": 6,
+        "retained": 6,
+        "max_pool_size": 64,
+        "max_blocks": 4,
+        "queries": 52,
+        "max_copies": 128,
+        "branches": 38,
+        "max_wires": 9156,
+        "max_degree": 64,
+        "max_size": 9156,
+        "root_sums": 38,
+        "first_nodes": 4,
+        "skipped_branches": 14,
+        "second_nodes": 4,
+        "rebuilds": 2,
+        "peak_pools": 1,
+        "bit_steps": 2,
+        "policy": "exercise"
+      }
+    },
+    {
+      "example": "signed",
+      "exercise": false,
+      "sha256": "98bf571789a517aabcbd32a332ef0fa894bb7b06e3185086ee61597a702839ff",
+      "tour": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "price": "-43/30",
+      "warmup_ns": 114964474,
+      "ns": [
+        164101679,
+        160407382,
+        181649883
+      ],
+      "median_ns": 164101679,
+      "stats": {
+        "recursive_calls": 0,
+        "subgraphs": 1,
+        "raw_q": 0,
+        "q": 3,
+        "already_sparse": 1,
+        "max_pool_size": 4,
+        "max_blocks": 2,
+        "queries": 327,
+        "max_copies": 4,
+        "branches": 358,
+        "max_wires": 506,
+        "max_degree": 24,
+        "max_size": 506,
+        "root_sums": 358,
+        "first_nodes": 12,
+        "skipped_branches": 2409,
+        "second_nodes": 12,
+        "rebuilds": 12,
+        "peak_pools": 1,
+        "bit_steps": 12,
+        "policy": "finite"
+      }
+    },
+    {
+      "example": "six-switches",
+      "exercise": false,
+      "sha256": "0748930d5fa7b31e408efc71b942d68d72ec5f228fb2abd5db16bf41db721bbd",
+      "tour": [
+        0,
+        2,
+        1,
+        3,
+        5,
+        4
+      ],
+      "price": "0",
+      "warmup_ns": 463104125,
+      "ns": [
+        387474043,
+        386272333,
+        382974364
+      ],
+      "median_ns": 386272333,
+      "stats": {
+        "recursive_calls": 0,
+        "subgraphs": 1,
+        "raw_q": 0,
+        "q": 3,
+        "already_sparse": 1,
+        "max_pool_size": 4,
+        "max_blocks": 2,
+        "queries": 218,
+        "max_copies": 4,
+        "branches": 1032,
+        "max_wires": 704,
+        "max_degree": 24,
+        "max_size": 704,
+        "root_sums": 1032,
+        "first_nodes": 3,
+        "skipped_branches": 7924,
+        "second_nodes": 3,
+        "rebuilds": 3,
+        "peak_pools": 1,
+        "bit_steps": 3,
+        "policy": "finite"
+      }
+    }
+  ]
+}

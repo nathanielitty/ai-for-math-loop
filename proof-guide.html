@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The ATSP proof · A walkthrough</title>
+<style>
+:root{color-scheme:light;--ink:#122f3d;--calm:#175e5d;--sand:#faf9f4;--paper:#fff;--dim:#45616b;--rule:#cddcd9;--gold:#884214}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--sand);font:17px/1.65 system-ui,sans-serif}
+.wrap{width:min(800px,92%);margin:auto}header{border-top:6px solid #eeac63;background:#123540;color:white;padding:32px 0 36px}header p{max-width:70ch;color:#dfefef;margin-bottom:0}
+h1,h2,h3{font:400 2em/1.13 Georgia,serif;text-wrap:balance;letter-spacing:-.025em}h1{font-size:clamp(37px,5vw,56px);margin:24px 0;max-width:25ch}
+h2{font-size:clamp(28px,4vw,36px);border-top:1px solid var(--rule);padding-top:32px;margin:38px 0 18px}h3{font-size:26px;margin:32px 0 16px}main h2:first-child{border:none;margin-top:6px}
+main{padding:0 0 56px}p{margin:0 0 18px}strong{font-weight:675}a{color:var(--calm);text-decoration-thickness:1px;text-underline-offset:.18em}
+.eyebrow{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:#ffcb96}
+code,pre{font: .91em/1.5 ui-monospace,monospace;background:#e6eeeb;border-radius:4px;overflow-wrap:anywhere}code{padding:2px 5px}pre{padding:18px;white-space:pre-wrap}
+table{width:100%;font-size:.91em;border-collapse:collapse;margin:18px 0 24px;background:white;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:10px 13px;vertical-align:top}th{font-size:.9em;background:#e4eeeb}td:first-child{font-weight:570}
+figure{margin:22px 0 28px;background:#fff;border:1px solid #b2ceca;border-radius:12px;padding:20px;box-shadow:0 3px 0 #dbe7e3;break-inside:avoid}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:17px}
+button{border-radius:30px;border:1px solid #92b4b4;color:var(--calm);font:600 15px/1.35 system-ui;background:white;cursor:pointer;padding:9px 17px}
+button[aria-pressed=true]{background:var(--calm);color:white;border-color:var(--calm)}
+button:focus-visible{outline:3px solid #b4540f;outline-offset:3px}
+.lane,.pair{display:grid;align-items:center;gap:12px;margin:9px 0;grid-template-columns:68px auto 25px;font-size:16px}
+.track{height:22px;background:#e7eeed;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--calm)}#barB{background:#bb6528}
+figcaption{margin-top:16px;color:var(--dim);font-size:16px}#price{color:var(--calm);font-weight:650}
+.pair{grid-template-columns:1fr auto 1fr 72px;gap:5px;text-align:center;font-variant-numeric:tabular-nums}
+.pair span{padding:7px 3px;border-radius:6px;font-weight:600}.a{background:#ffebd6;color:var(--gold)}.b{background:#e3f3ee;color:#155550}
+@media(max-width:600px){body{font-size:16px}header{padding:24px 0}table{font-size:13px;line-height:1.4}td,th{padding:7px 4px;overflow-wrap:anywhere}figure{padding:13px}button{padding:8px 11px;font-size:14px}.pair{font-size:14px;grid-template-columns:1fr auto 1fr 40px}.lane{gap:6px}.pair span{padding:6px 0}}
+@media print{body{font:11pt/1.39 system-ui;background:white}header{padding:0;background:white;color:var(--ink)}header p,.eyebrow{color:var(--ink)}.wrap{width:100%}h1{font-size:28pt}h2{font-size:20pt;margin-top:18px;padding-top:12px}h2,h3{break-after:avoid}figure{display:none}table,pre{break-inside:avoid}p{orphans:3;widows:3}a{color:inherit}}
+</style></head><body><header><div class="wrap"><div class="eyebrow">Asymmetric TSP &nbsp; / &nbsp; A guide to the proof</div><h1 id="when-is-it-safe-to-rule-out-a-tour">When is it safe to rule out a tour?</h1>
+<p><strong>The cheapest tour so far can lose.</strong> The algorithm reads the edge prices one binary digit at a time. The proof explains how far behind a tour can fall before it becomes safe to forget it.</p>
+<p>Lean is a program that checks the logical steps in a mathematical argument. You can follow this one with addition and doubling. I’ll start with two tours, then show you where the claims appear in the proof.</p>
+</div></header><main class="wrap"><h2 id="1-watch-the-winner-change">1. Watch the winner change</h2>
+<p>In <a href="examples/flip3.txt">this three-city graph</a>, start at city 0, visit the other two cities once, and return home. There are only two choices. The cost of an edge can depend on which way you travel.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tour</th>
+<th style="text-align: left;">Edge prices in binary</th>
+<th style="text-align: left;">First digit only</th>
+<th style="text-align: left;">Both digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A · 0 → 1 → 2 → 0</td>
+<td style="text-align: left;">01, 01, 01</td>
+<td style="text-align: left;">0 + 0 + 0 = <strong>0</strong></td>
+<td style="text-align: left;">1 + 1 + 1 = <strong>3</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">B · 0 → 2 → 1 → 0</td>
+<td style="text-align: left;">10, 00, 00</td>
+<td style="text-align: left;">1 + 0 + 0 = <strong>1</strong></td>
+<td style="text-align: left;">2 + 0 + 0 = <strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A leads after the first digit. If we kept only A, we’d pay 3. B stays in contention and wins at 2.</p>
+<figure id="flip">
+<div class="controls" aria-label="How much of the prices can we see?"><button aria-pressed="true">First digit</button><button aria-pressed="false">Both digits</button></div>
+<div class="lane">Tour A <div class="track"><div class="bar" id="barA" style="width:0%"></div></div><b id="valA">0</b></div>
+<div class="lane">Tour B <div class="track"><div class="bar" id="barB" style="width:33.333%"></div></div><b id="valB">1</b></div>
+<figcaption aria-live="polite" id="leader">A leads by 1. B is within 3 of the leader, so we keep it.</figcaption></figure>
+
+<p>Every new digit <strong>doubles the old total, then adds one for each edge whose new digit is 1</strong>. A gains three ones. B gains none. This is the whole cost update in Lean, called <code>nextCost</code>.</p>
+<h2 id="2-when-can-we-safely-drop-a-tour">2. When can we safely drop a tour?</h2>
+<p>On a tour of <em>n</em> cities there are <em>n</em> edges, counting the trip home. A single new digit adds between zero and <em>n</em> ones.</p>
+<p>Imagine six cities. A particular tour is 7 behind the current leader. Even if the leader picks up all six ones and the trailing tour picks up none, the gap becomes at least <strong>2 × 7 − 6 = 8</strong>. The leader may change, which could put the trailing tour even further behind.</p>
+<p>The same reasoning works at every later digit. A gap greater than <em>n</em> stays greater than <em>n</em>. The algorithm keeps every tour within <em>n</em> of the leader, including ties and the boundary. Lean calls this set <code>Active</code> and proves the gap argument in <code>outsideLoses</code>. Keeping a tour means the algorithm can still recover it. It needn’t keep a separate record for each tour.</p>
+<h2 id="3-why-would-a-pool-contain-a-costly-tour">3. Why would a pool contain a costly tour?</h2>
+<p>A <strong>pool</strong> records how many times each directed edge is used across several tours. Imagine erasing the tour names from two sets of tickets. The ticket counts can be enough to put the journeys back together in more than one way.</p>
+<p>In <a href="examples/six-switches.txt">the six-city example</a>, leave 0, visit 1 and 2 in either order, then reach 3. Visit 4 and 5 in either order and return to 0. Only two tickets cost money. Going from 0 to 1 costs 4. Going from 3 to 4 costs 5. All other allowed edges are free.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">First leg to 3</th>
+<th style="text-align: left;">Second leg home</th>
+<th style="text-align: right;">Tour price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0 → 2 → 1 → 3</td>
+<td style="text-align: left;">3 → 5 → 4 → 0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">0 → 1 → 2 → 3</td>
+<td style="text-align: left;">3 → 5 → 4 → 0</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">0 → 2 → 1 → 3</td>
+<td style="text-align: left;">3 → 4 → 5 → 0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">0 → 1 → 2 → 3</td>
+<td style="text-align: left;">3 → 4 → 5 → 0</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p>Take the tours costing 4 and 5. At city 3, swap their second legs. You now have the tours costing 9 and 0. <strong>Every edge count is unchanged.</strong> The pool covers all four tours even if we built it from just two.</p>
+<figure id="swap">
+<div class="controls"><button aria-pressed="true">Original tours</button><button aria-pressed="false">Swap at city 3</button></div>
+<div class="pair"><span class="a">0 → 1 → 2</span>→ 3 →<span class="b" id="tail1">5 → 4 → 0</span><b id="cost1">4</b></div>
+<div class="pair"><span class="b">0 → 2 → 1</span>→ 3 →<span class="a" id="tail2">4 → 5 → 0</span><b id="cost2">5</b></div>
+<figcaption aria-live="polite"><span id="price">4 + 5 = 9.</span> The orange legs contain the two paid edges. The green legs are free.</figcaption></figure>
+
+<p>Here the minimum is 0. The six-point window includes 0, 4 and 5. The 9 is outside. Would finding it in the same pool break the proof?</p>
+<p>No. The rule for a two-tour pool allows <strong>total</strong> excess of at most 2 × 6 = 12. The total is 9 in either pairing. No tour can contribute negative excess, since the minimum is a lower bound. So even in a pairing we haven’t seen, no single tour can be more than 12 above the minimum. This is <code>coveredBound</code>. The algorithm separately checks which tours qualify for the next round.</p>
+<h3 id="why-the-remainder-test-gives-an-exact-answer">Why the remainder test gives an exact answer</h3>
+<p>For any two-tour pool meeting that rule on six cities, the next cost above twice the old minimum can be at most <strong>2 × 12 + 6 = 30</strong>. The solver asks for the remainder after dividing by 31. The only possible answers range from 0 to 30, so none can wrap around and impersonate a smaller value. Lean calls this <code>exactOffset</code>. The calculation illustrates the general rule for a two-tour pool. The four-tour version uses a larger divisor.</p>
+<p>The old winner itself gives an answer between 0 and 6. Any tour outside the old window is already too far behind. So the first successful check from 0 through 6 finds the new minimum. That’s <code>firstIsOptimal</code>.</p>
+<h3 id="why-the-argument-keeps-working">Why the argument keeps working</h3>
+<p>We need two promises at the beginning of each round. Every contender must be recoverable from some pool. Each pool’s total excess must stay within its budget. The first promise stops us losing the winner. The second keeps the remainder test honest.</p>
+<p>Before we read any digits, every tour costs zero. We can group all the tours and both promises hold. After a digit, the proof above tells us the new minimum. We can now check which tours are still within <em>n</em> of it, including tours found by rearranging the tickets.</p>
+<p>In the four-tour construction, we pair eligible tours inside each old pool, then pair the resulting totals across pools. If a single item is left over, we can use it twice. Each contender still has a way to appear in a group. Each new group has a way to split into four eligible tours, so its total excess is at most 4 × <em>n</em>. Any other split has the same total price.</p>
+<p>That restores both promises. Lean repeats this argument for however many digits the prices have. Mathematicians call this <strong>induction</strong>. It explains why the number of rounds doesn’t weaken the guarantee. How quickly we can find those groups is a separate question.</p>
+<h2 id="4-how-does-the-solver-know-it-found-one-trip">4. How does the solver know it found one trip?</h2>
+<p>Requiring one arrival and one departure at every city could accept two separate round trips, say 0 → 1 → 0 and 2 → 3 → 2. The counting method cancels them.</p>
+<p>Keep the cycle through 0 unmarked. Each other cycle can be left alone or marked, and each marked cycle flips the sign of the count. In the example the two choices contribute +1 and −1, giving zero. Whenever there’s an extra cycle, toggling its mark pairs every contribution with its opposite. A single round trip through every city has just one choice and contributes +1.</p>
+<p>The Python reference uses this count to ask whether any tour satisfies the current conditions. It can also ask whether a particular edge can be included, then fix that edge and ask again. These questions recover a route. The cancellation calculation above explains the reference code. The Lean cost proof assumes the answers to these questions are correct.</p>
+<h2 id="5-what-did-we-add-to-lean">5. What did we add to Lean?</h2>
+<p>The faster C++ experiment shares work between partial routes that end in the same city and have the same cities left to visit. Each state keeps a row of yes/no answers. For example, a yes at position 3 means a path can reach that state with a new cost exactly 3 above twice its old minimum.</p>
+<p>An extension moves each yes to the right by a known amount. Combining paths takes the union of their yes positions. Because every shift is nonnegative, an answer already beyond the right edge can never move back into view during that update. The row runs from 0 to <strong>2 × n</strong>. The new minimum is at most <em>n</em> above twice the old minimum, and the next active window extends another <em>n</em> beyond that.</p>
+<p>The new proof shows why these shifts, cutoffs and the final choice of the first yes work. It also gives the conditions needed when joining partial routes to their last few cities. Every full tour must be represented, and every yes must come from a real choice. We tested those conditions in the program. A separate proof would be needed to show that the program always meets them.</p>
+<h2 id="6-how-to-read-a-lean-statement">6. How to read a Lean statement</h2>
+<p>Open <a href="proof/PoolCore.lean">PoolCore.lean</a> and search for <code>theorem signedOptimal</code>. The line just before the proof begins ends like this.</p>
+<pre class="lean"><code>∀ y, signedDot v w coords x ≤ signedDot v w coords y := by</code></pre>
+<p>Read it aloud as <strong>“For every feasible tour y, the cost of our tour x is at most the cost of y.”</strong> This includes ties. The word “feasible” is built into the collection that x and y come from. The lines above give the conditions. Every tour uses the same number of edges, the digits describe the shifted prices, the starting pools cover the tours, and the run follows the update rules.</p>
+<p>Fractions can be put in a common unit. A fixed amount added to every edge adds the same amount to every tour, because every tour uses exactly <em>n</em> edges. Both operations preserve the winner. Lean handles the common integer unit and the uniform shift. The programs convert the original fractions and check the returned price.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">If you see</th>
+<th style="text-align: left;">Read it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>∀ y</code> or <code>∃ y</code></td>
+<td style="text-align: left;">For every y, or there exists a y</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>P → Q</code> or <code>P ↔︎ Q</code></td>
+<td style="text-align: left;">If P then Q, or each implies the other</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>P ∧ Q</code></td>
+<td style="text-align: left;">Both must hold</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:= by</code></td>
+<td style="text-align: left;">The claim ends here and its proof begins</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>omega</code></td>
+<td style="text-align: left;">Have Lean check this step using integer arithmetic</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-to-look-next">Where to look next</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Search for</th>
+<th style="text-align: left;">Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="proof/PoolCore.lean">PoolCore.lean</a></td>
+<td style="text-align: left;"><code>exactOffset</code>, <code>firstIsOptimal</code>, <code>signedOptimal</code></td>
+<td style="text-align: left;">Why can a remainder query find the true winner?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="proof/Active.lean">Active.lean</a></td>
+<td style="text-align: left;"><code>listCover</code>, <code>groupSignedOptimal</code></td>
+<td style="text-align: left;">How can we regroup tours and still keep every contender?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="proof/Transfer.lean">Transfer.lean</a></td>
+<td style="text-align: left;"><code>cutExact</code>, <code>firstOptimal</code>, <code>checkedTour</code></td>
+<td style="text-align: left;">When do the rows of yes/no answers certify the returned cost?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What can we be certain of?</strong> Lean checked the mathematical conclusions for every input meeting their stated conditions. That is stronger than trying many examples. Correctness of the graph encoding, the tensor computation and the actual software still depends on separate arguments and tests. The timing question needs a separate comparison.</p>
+<h2 id="7-should-the-solver-at-least-tie-heldkarp">7. Should the solver at least tie Held–Karp?</h2>
+<p><strong>Yes on the minimum price.</strong> If two exact solvers finish the same problem, they must agree on the minimum cost or agree that no tour exists. They can return different routes when several tie. The C++ prototype matched the minimum on all 57 benchmark graphs.</p>
+<p><strong>Time is different.</strong> On five sparse graphs with 22 cities and three outgoing edges per city, these were the median times.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Solver</th>
+<th style="text-align: right;">Median time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dense Held–Karp</td>
+<td style="text-align: right;">76.165 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">Our C++ prototype</td>
+<td style="text-align: right;">0.359 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">Memoized Held–Karp</td>
+<td style="text-align: right;">0.047 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Dense Held–Karp fills a large table, including entries for paths it can never reach. The prototype skips many impossible paths. It beat the dense table on 20 of 57 graphs, all the sparse cases with 16, 18, 20 or 22 cities.</p>
+<p>Memoized Held–Karp follows available edges and saves answers at branches. When only one move is possible, it takes it directly. It beat the prototype on every graph. Our prototype does extra work because it processes the prices one binary digit at a time.</p>
+<p>To see what the extra passes cost, we multiplied every price on the five 22-city graphs by 4,096. That adds 12 trailing zero bits and leaves every tour in the same order. In a separate experiment the prototype took about 43% longer. The median change for memoized Held–Karp was under 1%. We compared each graph with itself before taking the median. <a href="results/precision/summary.csv">See the data</a>.</p>
+<h3 id="where-is-the-proposed-improvement">Where is the proposed improvement?</h3>
+<p>The draft tackles how fast the work grows as we add cities. <a href="https://arxiv.org/abs/2405.03018">Classical Held–Karp</a> has a factor of 2ⁿ in its running time. For prices described with a polynomial number of bits, the draft’s full method aims for a running time that eventually grows more slowly than every fixed exponential such as 1.5ⁿ. It does this by grouping possible tours and asking whether any group member satisfies a small cost test, even when the prices themselves have many digits.</p>
+<p>The full argument depends on keeping those groups small and answering the questions efficiently. The tested C++ program still tracks subsets. It has no such growth guarantee. Even a better growth rate for the full method would leave open how large a graph must be before it wins. The <a href="TENSOR.md">technical report</a> explains which parts were implemented and tested.</p>
+<h2 id="8-can-we-run-the-theoretical-speedup">8. Can we run the theoretical speedup?</h2>
+<p>We can now run the deterministic steps together, including the code that chooses when to use recursion. That choice matters. Imagine getting a large counting problem and deciding whether to count directly or pay the cost of breaking it into smaller problems. The published analysis gives a very conservative rule for when the second choice pays off in its running-time bound.</p>
+<p>Our three-city example took 58 questions. The largest counting problem had 374 binary connections. We then forced the program to divide the edges into more groups and to use bigger pools. It still found the right tour. This time the largest problem had 9,156 connections. <strong>Both runs chose direct counting every time.</strong></p>
+<p><a href="proof/Schedule.lean">Two short Lean theorems</a> explain why. For our implementation to choose the published recursive step, just writing down its network size parameter in binary would take at least 2⁸⁵ bits. That is roughly 39 trillion trillion bits for the size alone. The argument says nothing about how soon a different way of counting could work.</p>
+<p>This is why the practical question remains open. The <a href="DETERMINISTIC.md">implementation notes</a> show how to run the examples and how to tell which path the program used.</p>
+</main><script>
+const get=id=>document.getElementById(id);
+function connect(name,apply){
+ const buttons=[...document.querySelectorAll('#'+name+' button')];
+ buttons.forEach((b,k)=>b.addEventListener('click',()=>{
+ buttons.forEach((other,i)=>other.setAttribute('aria-pressed',String(i===k)));apply(k);
+ }));
+}
+connect('flip',full=>{
+ for(const [tour,cost] of [['A',full?3:0],['B',full?2:1]]){
+ get('bar'+tour).style.width=(cost*100/3)+'%';get('val'+tour).textContent=cost;
+ }
+ get('leader').textContent=full?'B wins. A now costs 3, while B costs 2.':'A leads by 1. B is within 3 of the leader, so we keep it.';
+});
+connect('swap',swapped=>{
+ const values=swapped?[9,0]:[4,5];
+ for(const i of [1,2]){
+ const paid=values[i-1]>=5;
+ get('tail'+i).className=paid?'a':'b';get('tail'+i).textContent=paid?'4 → 5 → 0':'5 → 4 → 0';
+ get('cost'+i).textContent=values[i-1];
+ }
+ get('price').textContent=values.join(' + ')+' = 9.';
+});
+</script></body></html>

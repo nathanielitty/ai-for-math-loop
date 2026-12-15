@@ -1,0 +1,9 @@
+g++ -O3 -march=native -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic src/main.cpp -o atsp -lgmpxx -lgmp
+g++ -O3 -march=native -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic tests/exhaustive.cpp -o exhaustive -lgmpxx -lgmp
+./exhaustive
+Passed 531441 inputs x 6 solvers, 350048 feasible, 1493536 pooled bits
+python3 tests/check.py ./atsp
+PASS {'hk': 324, 'i32': 1269, 'pool steps': 1141, 'unsampled hits': 6439, 'stoian': 324, 'memo': 324, 'enumerate': 233, 'pool3': 233, 'pool4': 233, 'graphs': 324, 'bruteforce': 241, 'gmp': 219, 'long': 183, 'seed replays': 12}
+
+Sanitizer run
+PASS {'hk': 54, 'i32': 261, 'pool steps': 254, 'unsampled hits': 479, 'stoian': 54, 'memo': 54, 'enumerate': 49, 'pool3': 49, 'pool4': 49, 'graphs': 54, 'bruteforce': 31, 'gmp': 30, 'long': 18, 'seed replays': 3}

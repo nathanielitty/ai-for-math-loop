@@ -1,0 +1,23 @@
+22
+x x x x x x 29 x x x x 691 x x x x x 163 x x x x
+204 x 457 x x x x x x x x x x x x x x 426 x x x x
+x 817 x x x x x x x x x x 567 x 930 x x x x x x x
+x x x x x 739 x x 296 x 344 x x x x x x x x x x x
+x x x x x x x x x x x x x x x x x x 684 x 781 147
+x x x x x x 1006 x x x x x x x 869 x x x 262 x x x
+x x x 766 x x x 460 888 x x x x x x x x x x x x x
+x 559 153 x x x x x x x x 253 x x x x x x x x x x
+x x 117 x 109 x x x x x x x x x x x x x x x 550 x
+x x x 131 x x x x x x x x 743 74 x x x x x x x x
+x x x x x x 815 x x x x x x x x x 595 x 154 x x x
+x x x x x x x x 962 x x x x x x 434 x 331 x x x x
+x x x x 521 x x x 60 x x x x x x x x 66 x x x x
+x x x x x x x 73 x 595 x x x x x x x x x x 348 x
+x x x x x x x x x 966 x x x x x 509 x x x 927 x x
+x x x x x x x x x x x x 636 x x x x 420 x x x 1017
+x x 487 x x x x 15 x x x x x x x x x 715 x x x x
+x x x 685 x 795 x 457 x x x x x x x x x x x x x x
+x x x x x x x x 526 x x 462 x x x x x x x 744 x x
+x 203 x x 314 x x x x x x x x x x x x x 554 x x x
+x 328 x x x x x x x 885 867 x x x x x x x x x x x
+x x 83 x x x x x 82 x x x x x x x x x x x 430 x

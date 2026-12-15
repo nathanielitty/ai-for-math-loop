@@ -1,0 +1,10 @@
+/atsp
+/windows
+/exhaustive
+/checked
+/proof/*.olean
+__pycache__/
+*.py[cod]
+/smoke*
+/rerun*
+/run/

@@ -1,0 +1,18 @@
+{
+  "platform": "Linux-7.3.8-1-cachyos-x86_64-with-glibc2.44",
+  "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+  "affinity": [
+    4
+  ],
+  "python": "3.14.10 (main, Dec  8 2026, 09:00:28) [GCC 16.2.1 20261122]",
+  "binary_sha256": "5fd164709095a3a2e6b734f5c2b6153898607cdd1704f8de09d4f8f5e41ecac4",
+  "sources": {
+    "common.hpp": "93b70383991481d5f081f84218c9b1eac52bf09833f50ed51504300565d31aa1",
+    "group.hpp": "18ee7cd016aedc442a19b1aa68d0866b5e15d55910e38bfe25929f081b08c99f",
+    "hk.hpp": "9fce648286b3d09e9a6bc0fa88de1b6df8f35ed651f90dcaf1545046496bb16f",
+    "main.cpp": "709ec4ebabfceeace491cd22c776abad779ce24ea583c8fd56c47189528c5675",
+    "pools.hpp": "789a568ea77161981ad0bbe8b297ebbdd0bb0bee04aafe1f31184b077e04b8e4",
+    "transfer.hpp": "12b881de244df7a6327640376810c71555c2923e53e19c8c81cc695d3ee09004"
+  },
+  "g++": "g++ (GCC) 16.2.1 20261122"
+}

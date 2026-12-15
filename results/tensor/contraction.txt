@@ -1,0 +1,12 @@
+PASS 39 recursive comparisons incl. 2 levels, weight-2 mode and 114-bit arithmetic
+PASS rank decoding through 8 elements and cycle cancellation on all derangements through n=7
+PASS cell network, modular/total tests and flip3 singleton solve
+PASS pooled, cell-ranked, scaled recursive solve {'active': 6, 'leaves': 486, 'products': 408, 'max_weight': 1, 'max_depth': 1, 'points': 120, 'branches': 6, 'queries': 6, 'rebuilds': 1, 'peak_pools': 1}
+PASS 48 multi-copy totals + modular tests, connected/disconnected cancellation, counts through n=9
+PASS 42 signed rational instances with singleton renewal
+PASS flip3 via two passes, optimum 2 {'max_frontier': 6, 'active': 0, 'leaves': 23, 'products': 0, 'max_weight': 0, 'max_depth': 0, 'points': 0, 'queries': 23, 'rebuilds': 2, 'peak_pools': 1}
+PASS flip3 via scaled recursion {'active': 8, 'leaves': 26278, 'products': 24592, 'max_weight': 1, 'max_depth': 1, 'points': 400, 'queries': 8}
+PASS six-switches via two passes, optimum 0 {'max_frontier': 24, 'active': 0, 'leaves': 76, 'products': 0, 'max_weight': 0, 'max_depth': 0, 'points': 0, 'queries': 76, 'rebuilds': 3, 'peak_pools': 1}
+PASS signed via two passes, optimum -43/30 {'max_frontier': 24, 'active': 0, 'leaves': 133, 'products': 0, 'max_weight': 0, 'max_depth': 0, 'points': 0, 'queries': 133, 'rebuilds': 12, 'peak_pools': 1}
+PASS 27 pooled solves
+PASS two-city scaled-recursion solve {'active': 6, 'leaves': 588, 'products': 444, 'max_weight': 1, 'max_depth': 1, 'points': 120, 'queries': 6}

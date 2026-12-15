@@ -1,0 +1,6 @@
++ g++ -std=c++20 -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -fno-omit-frame-pointer src/main.cpp -o ../../work/tensor/san -lgmpxx -lgmp
++ python3 tests/check.py ../../work/tensor/san --quick
+PASS {'hk': 54, 'i32': 261, 'pool steps': 996, 'unsampled hits': 479, 'tensor': 54, 'bits128': 54, 'stoian': 54, 'memo': 54, 'enumerate': 49, 'pool3': 49, 'pool4': 49, 'graphs': 54, 'bruteforce': 31, 'gmp': 30, 'long': 18, 'seed replays': 3}
++ g++ -std=c++20 -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -fno-omit-frame-pointer tests/windows.cpp -o ../../work/tensor/sanwindows -lgmpxx -lgmp
++ ../../work/tensor/sanwindows
+PASS 165 graphs, 4214 complete prefix windows, 1480880 enumerated witness tours, 16995 four-copy totals, 471 with >4 possible first copies

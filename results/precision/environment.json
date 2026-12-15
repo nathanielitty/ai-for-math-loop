@@ -1,0 +1,18 @@
+{
+  "affinity": [
+    4
+  ],
+  "binary_sha256": "ff665754636b982ac8b26fcdce2ddab2438b60e989771ce92f1da91a2a30640e",
+  "sources": {
+    "common.hpp": "93b70383991481d5f081f84218c9b1eac52bf09833f50ed51504300565d31aa1",
+    "group.hpp": "18ee7cd016aedc442a19b1aa68d0866b5e15d55910e38bfe25929f081b08c99f",
+    "hk.hpp": "9fce648286b3d09e9a6bc0fa88de1b6df8f35ed651f90dcaf1545046496bb16f",
+    "main.cpp": "64f5ecffe8121a3b46c46cfcbec2da8da47b4dd05c328e4ffb1e500b9f398195",
+    "pools.hpp": "789a568ea77161981ad0bbe8b297ebbdd0bb0bee04aafe1f31184b077e04b8e4",
+    "transfer.hpp": "12b881de244df7a6327640376810c71555c2923e53e19c8c81cc695d3ee09004"
+  },
+  "warmups": 1,
+  "timed_repetitions": 21,
+  "seed": 88037,
+  "rounds": 9
+}
